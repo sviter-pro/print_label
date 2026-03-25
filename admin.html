@@ -1,0 +1,1121 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Семар ЭкспрессБел - Панель администратора</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f8fafc;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Навигация */
+        .navbar {
+            background: white;
+            border-radius: 24px;
+            padding: 20px 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .navbar h3 {
+            color: #0f2b3d;
+            font-size: 24px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .navbar h3 i {
+            color: #ff6b35;
+        }
+
+        .btn {
+            padding: 10px 24px;
+            border: none;
+            border-radius: 40px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+            font-size: 14px;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .btn-primary {
+            background: #ff6b35;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #e55a2b;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255,107,53,0.3);
+        }
+
+        .btn-danger {
+            background: #ef4444;
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #dc2626;
+        }
+
+        .btn-success {
+            background: #10b981;
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #059669;
+        }
+
+        .btn-warning {
+            background: #f59e0b;
+            color: white;
+        }
+
+        .btn-warning:hover {
+            background: #d97706;
+        }
+
+        .btn-secondary {
+            background: #f1f5f9;
+            color: #1e293b;
+        }
+
+        .btn-secondary:hover {
+            background: #e2e8f0;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid #ff6b35;
+            color: #ff6b35;
+        }
+
+        .btn-outline:hover {
+            background: #ff6b35;
+            color: white;
+        }
+
+        /* Карточки */
+        .card {
+            background: white;
+            border-radius: 24px;
+            padding: 28px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+        }
+
+        .card h3 {
+            margin-bottom: 24px;
+            color: #0f2b3d;
+            font-size: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-bottom: 2px solid #ff6b35;
+            padding-bottom: 12px;
+        }
+
+        .card h3 i {
+            color: #ff6b35;
+        }
+
+        /* Формы */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #1e293b;
+            font-size: 14px;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #e2e8f0;
+            border-radius: 14px;
+            font-size: 14px;
+            font-family: 'Inter', sans-serif;
+            transition: 0.3s;
+            background: #f8fafc;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #ff6b35;
+            background: white;
+            box-shadow: 0 0 0 3px rgba(255,107,53,0.1);
+        }
+
+        /* Сетки */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        /* Статистика */
+        .stats-card {
+            text-align: center;
+            padding: 24px;
+            background: linear-gradient(135deg, #0f2b3d 0%, #1a4a6f 100%);
+            border-radius: 20px;
+            color: white;
+            transition: 0.3s;
+        }
+
+        .stats-card:hover {
+            transform: translateY(-3px);
+        }
+
+        .stats-card i {
+            font-size: 40px;
+            margin-bottom: 12px;
+            color: #ff6b35;
+        }
+
+        .stats-card h2 {
+            font-size: 32px;
+            margin: 10px 0;
+            font-weight: 800;
+        }
+
+        .stats-card p {
+            font-size: 14px;
+            opacity: 0.8;
+        }
+
+        /* Дерево */
+        .tree-header {
+            font-weight: 700;
+            margin: 15px 0 10px;
+            padding: 12px 16px;
+            background: #f8fafc;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            border-left: 3px solid #ff6b35;
+        }
+
+        .tree-node {
+            margin-left: 24px;
+            padding-left: 24px;
+            border-left: 2px solid #e2e8f0;
+            margin-bottom: 16px;
+            padding-bottom: 12px;
+        }
+
+        .badge {
+            background: #e2e8f0;
+            padding: 4px 12px;
+            border-radius: 40px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .badge-admin {
+            background: #ff6b35;
+            color: white;
+        }
+
+        .badge-client {
+            background: #10b981;
+            color: white;
+        }
+
+        /* Поиск */
+        .search-box {
+            margin-bottom: 24px;
+            position: relative;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 14px 16px 14px 45px;
+            border: 2px solid #e2e8f0;
+            border-radius: 14px;
+            font-size: 14px;
+            background: #f8fafc;
+            transition: 0.3s;
+        }
+
+        .search-box input:focus {
+            outline: none;
+            border-color: #ff6b35;
+            background: white;
+        }
+
+        .search-box i {
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #94a3b8;
+        }
+
+        /* Фильтры */
+        .filter-row {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            align-items: flex-end;
+        }
+
+        .filter-row .form-group {
+            margin-bottom: 0;
+            flex: 1;
+            min-width: 180px;
+        }
+
+        .filter-row button {
+            height: 48px;
+            white-space: nowrap;
+        }
+
+        /* Модальное окно */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            backdrop-filter: blur(4px);
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 28px;
+            padding: 32px;
+            max-width: 550px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-content h3 {
+            font-size: 22px;
+            color: #0f2b3d;
+            margin-bottom: 24px;
+            border-bottom: 2px solid #ff6b35;
+            padding-bottom: 12px;
+            display: inline-block;
+        }
+
+        /* Пустое состояние */
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #94a3b8;
+        }
+
+        .empty-state i {
+            font-size: 56px;
+            margin-bottom: 16px;
+            opacity: 0.5;
+            color: #ff6b35;
+        }
+
+        /* Доступ запрещен */
+        .access-denied {
+            text-align: center;
+            padding: 50px;
+            background: white;
+            border-radius: 28px;
+            max-width: 500px;
+            margin: 50px auto;
+        }
+
+        .access-denied i {
+            font-size: 64px;
+            color: #ef4444;
+            margin-bottom: 20px;
+        }
+
+        .access-denied h2 {
+            color: #0f2b3d;
+            margin-bottom: 16px;
+        }
+
+        hr {
+            margin: 16px 0;
+            border: none;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        /* Адаптивность */
+        @media (max-width: 992px) {
+            .grid-3 {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 16px;
+            }
+            .navbar {
+                flex-direction: column;
+                text-align: center;
+            }
+            .grid-2, .grid-3 {
+                grid-template-columns: 1fr;
+            }
+            .filter-row {
+                flex-direction: column;
+            }
+            .filter-row button {
+                width: 100%;
+            }
+            .card {
+                padding: 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .stats-card {
+                padding: 16px;
+            }
+            .stats-card h2 {
+                font-size: 24px;
+            }
+            .modal-content {
+                padding: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="app">
+        <div class="container">
+            <div style="text-align: center; padding: 50px; color: #0f2b3d;">
+                <i class="fas fa-spinner fa-spin" style="font-size: 48px; color: #ff6b35;"></i>
+                <p style="margin-top: 20px;">Загрузка панели администратора...</p>
+            </div>
+        </div>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/12.11.0/firebase-app.js";
+        import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/12.11.0/firebase-auth.js";
+        import { getDatabase, ref, get, set, update, remove, push } from "https://www.gstatic.com/firebasejs/12.11.0/firebase-database.js";
+
+        console.log("Firebase модули загружены");
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyBTgZwldqGzxrMF6O9682rUW5nnZuwqtvc",
+            authDomain: "semarbasetracker.firebaseapp.com",
+            databaseURL: "https://semarbasetracker-default-rtdb.firebaseio.com",
+            projectId: "semarbasetracker",
+            storageBucket: "semarbasetracker.firebasestorage.app",
+            messagingSenderId: "167698678213",
+            appId: "1:167698678213:web:c19d6132bac7b0df154bac"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getDatabase(app);
+
+        let settingsCache = null;
+        let currentUser = null;
+        let currentUserData = null;
+
+        function escapeHtml(str) {
+            if (!str) return '';
+            return String(str).replace(/[&<>]/g, function(m) {
+                if (m === '&') return '&amp;';
+                if (m === '<') return '&lt;';
+                if (m === '>') return '&gt;';
+                return m;
+            });
+        }
+
+        function showToast(message, isError = false) {
+            const toast = document.createElement('div');
+            toast.style.cssText = `
+                position: fixed;
+                bottom: 24px;
+                right: 24px;
+                background: ${isError ? '#ef4444' : '#10b981'};
+                color: white;
+                padding: 14px 24px;
+                border-radius: 60px;
+                z-index: 10000;
+                animation: slideIn 0.3s ease;
+                box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+                font-family: 'Inter', sans-serif;
+                font-weight: 500;
+                display: flex;
+                align-items: center;
+                gap: 10px;
+            `;
+            toast.innerHTML = `<i class="fas ${isError ? 'fa-exclamation-circle' : 'fa-check-circle'}"></i> ${message}`;
+            document.body.appendChild(toast);
+            setTimeout(() => {
+                toast.style.animation = 'slideOut 0.3s ease';
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        async function loadSettings() {
+            const settingsRef = ref(db, 'companySettings');
+            const snapshot = await get(settingsRef);
+            if (snapshot.exists()) {
+                settingsCache = snapshot.val();
+            } else {
+                settingsCache = {
+                    companyName: "Семар ЭкспрессБел",
+                    logoUrl: "",
+                    about: "Профессиональные грузоперевозки по всей Беларуси",
+                    promotion: "Скидка 15% на первый заказ для новых клиентов!",
+                    workStart: "09:00",
+                    workEnd: "18:00",
+                    unp: "193456789",
+                    contacts: "г. Минск, ул. Промышленная 15, тел: +375 (29) 777-55-33"
+                };
+                await set(settingsRef, settingsCache);
+            }
+            return settingsCache;
+        }
+
+        async function renderAdminPanel() {
+            const appDiv = document.getElementById('app');
+            
+            try {
+                const settings = await loadSettings();
+                const usersSnap = await get(ref(db, 'users'));
+                const users = usersSnap.exists() ? usersSnap.val() : {};
+                const ordersSnap = await get(ref(db, 'orders'));
+                const orders = ordersSnap.exists() ? ordersSnap.val() : {};
+                
+                const clientsCount = Object.values(users).filter(u => u && u.role === 'client').length;
+                const adminsCount = Object.values(users).filter(u => u && u.role === 'admin').length;
+                const ordersCount = Object.keys(orders).length;
+                
+                appDiv.innerHTML = `
+                    <div class="container">
+                        <div class="navbar">
+                            <button onclick="window.location.href='index.html'" class="btn btn-secondary">
+                                <i class="fas fa-home"></i> Главная
+                            </button>
+                            <h3><i class="fas fa-crown"></i> Панель администратора</h3>
+                            <div style="display: flex; gap: 12px;">
+                                <span class="badge badge-admin"><i class="fas fa-user-shield"></i> ${escapeHtml(currentUser?.email || '')}</span>
+                                <button onclick="logoutAdmin()" class="btn btn-danger">
+                                    <i class="fas fa-sign-out-alt"></i> Выйти
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="grid-3">
+                            <div class="stats-card">
+                                <i class="fas fa-users"></i>
+                                <h2>${clientsCount}</h2>
+                                <p>Зарегистрированных клиентов</p>
+                            </div>
+                            <div class="stats-card">
+                                <i class="fas fa-user-shield"></i>
+                                <h2>${adminsCount}</h2>
+                                <p>Администраторов</p>
+                            </div>
+                            <div class="stats-card">
+                                <i class="fas fa-truck"></i>
+                                <h2>${ordersCount}</h2>
+                                <p>Всего заказов</p>
+                            </div>
+                        </div>
+                        
+                        <div class="card">
+                            <h3><i class="fas fa-sliders-h"></i> Настройки компании</h3>
+                            <div class="grid-2">
+                                <div class="form-group">
+                                    <label>Название компании</label>
+                                    <input type="text" id="companyName" value="${escapeHtml(settings.companyName)}">
+                                </div>
+                                <div class="form-group">
+                                    <label>Логотип URL</label>
+                                    <input type="text" id="logoUrl" value="${settings.logoUrl || ''}" placeholder="https://example.com/logo.png">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>О компании</label>
+                                <textarea id="about" rows="2">${escapeHtml(settings.about)}</textarea>
+                            </div>
+                            <div class="form-group">
+                                <label>Акция / Уведомление</label>
+                                <textarea id="promotion" rows="2">${escapeHtml(settings.promotion)}</textarea>
+                            </div>
+                            <div class="grid-2">
+                                <div class="form-group">
+                                    <label>Время начала приема</label>
+                                    <input type="time" id="workStart" value="${settings.workStart}">
+                                </div>
+                                <div class="form-group">
+                                    <label>Время окончания приема</label>
+                                    <input type="time" id="workEnd" value="${settings.workEnd}">
+                                </div>
+                            </div>
+                            <div class="grid-2">
+                                <div class="form-group">
+                                    <label>УНП</label>
+                                    <input type="text" id="unp" value="${escapeHtml(settings.unp)}">
+                                </div>
+                                <div class="form-group">
+                                    <label>Email компании</label>
+                                    <input type="email" id="companyEmail" value="${escapeHtml(settings.email || 'info@semar.by')}">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>Контактные данные</label>
+                                <textarea id="contacts" rows="2">${escapeHtml(settings.contacts)}</textarea>
+                            </div>
+                            <button onclick="saveSettings()" class="btn btn-primary" style="width: 100%;">
+                                <i class="fas fa-save"></i> Сохранить настройки
+                            </button>
+                        </div>
+                        
+                        <div class="card">
+                            <h3><i class="fas fa-users"></i> Управление пользователями</h3>
+                            <div class="search-box">
+                                <i class="fas fa-search"></i>
+                                <input type="text" id="userSearch" placeholder="Поиск по названию, email или телефону...">
+                            </div>
+                            <div id="usersList"></div>
+                        </div>
+                        
+                        <div class="card">
+                            <h3><i class="fas fa-boxes"></i> Управление заказами</h3>
+                            <div class="filter-row">
+                                <div class="form-group">
+                                    <label><i class="fas fa-search"></i> Поиск по тексту</label>
+                                    <input type="text" id="orderSearch" placeholder="Поиск по телефону, отправителю, городу...">
+                                </div>
+                                <div class="form-group">
+                                    <label><i class="fas fa-calendar-alt"></i> Фильтр по дате</label>
+                                    <input type="date" id="calendarFilter">
+                                </div>
+                                <button onclick="applyOrderFilters()" class="btn btn-primary">
+                                    <i class="fas fa-filter"></i> Применить
+                                </button>
+                                <button onclick="resetOrderFilters()" class="btn btn-secondary">
+                                    <i class="fas fa-undo"></i> Сбросить
+                                </button>
+                            </div>
+                            <div style="margin-top: 16px;">
+                                <button onclick="exportOrdersToExcel()" class="btn btn-success">
+                                    <i class="fas fa-file-excel"></i> Экспорт в Excel
+                                </button>
+                            </div>
+                            <div id="ordersList" style="margin-top: 20px;"></div>
+                        </div>
+                    </div>
+                `;
+                
+                // Отображение пользователей
+                function renderUsers(searchTerm = '') {
+                    const usersDiv = document.getElementById('usersList');
+                    let usersArray = Object.entries(users);
+                    
+                    if (searchTerm) {
+                        usersArray = usersArray.filter(([_, u]) => 
+                            u.org?.toLowerCase().includes(searchTerm.toLowerCase()) ||
+                            u.email?.toLowerCase().includes(searchTerm.toLowerCase()) ||
+                            u.phone?.toLowerCase().includes(searchTerm.toLowerCase())
+                        );
+                    }
+                    
+                    if (usersArray.length === 0) {
+                        usersDiv.innerHTML = '<div class="empty-state"><i class="fas fa-user-slash"></i><br>Пользователи не найдены</div>';
+                        return;
+                    }
+                    
+                    let usersHtml = '';
+                    for (const [uid, userData] of usersArray) {
+                        usersHtml += `
+                            <div>
+                                <div class="tree-header">
+                                    <i class="fas ${userData.role === 'admin' ? 'fa-user-shield' : 'fa-user'}"></i>
+                                    <strong>${escapeHtml(userData.org || userData.email)}</strong>
+                                    <span class="badge ${userData.role === 'admin' ? 'badge-admin' : 'badge-client'}">
+                                        ${userData.role === 'admin' ? 'Администратор' : 'Клиент'}
+                                    </span>
+                                    <span class="badge">${escapeHtml(userData.email)}</span>
+                                </div>
+                                <div class="tree-node">
+                                    <p><i class="fas fa-phone"></i> <strong>Телефон:</strong> ${escapeHtml(userData.phone || '—')}</p>
+                                    <p><i class="fas fa-map-marker-alt"></i> <strong>Адрес:</strong> ${escapeHtml(userData.address || '—')}</p>
+                                    <p><i class="fas fa-id-card"></i> <strong>УНП:</strong> ${escapeHtml(userData.unp || '—')}</p>
+                                    <p><i class="fas fa-calendar-alt"></i> <strong>Регистрация:</strong> ${new Date(userData.createdAt).toLocaleDateString()}</p>
+                                    <div style="margin-top: 12px;">
+                                        <button onclick="editUser('${uid}')" class="btn btn-secondary">
+                                            <i class="fas fa-edit"></i> Редактировать
+                                        </button>
+                                        ${userData.role !== 'admin' ? `
+                                            <button onclick="makeAdmin('${uid}')" class="btn btn-warning" style="margin-left: 10px;">
+                                                <i class="fas fa-user-shield"></i> Сделать админом
+                                            </button>
+                                        ` : `
+                                            <button onclick="removeAdmin('${uid}')" class="btn btn-warning" style="margin-left: 10px;">
+                                                <i class="fas fa-user"></i> Снять права админа
+                                            </button>
+                                        `}
+                                        <button onclick="deleteUserAccount('${uid}')" class="btn btn-danger" style="margin-left: 10px;">
+                                            <i class="fas fa-trash"></i> Удалить
+                                        </button>
+                                    </div>
+                                </div>
+                                <hr>
+                            </div>
+                        `;
+                    }
+                    usersDiv.innerHTML = usersHtml;
+                }
+                
+                let currentOrderSearch = '';
+                let currentCalendarFilter = '';
+                
+                function renderOrders(searchTerm = '', filterDate = '') {
+                    const ordersDiv = document.getElementById('ordersList');
+                    let ordersArray = Object.entries(orders);
+                    
+                    if (searchTerm) {
+                        ordersArray = ordersArray.filter(([_, o]) => 
+                            o.clientPhone?.toLowerCase().includes(searchTerm.toLowerCase()) ||
+                            o.shipper?.toLowerCase().includes(searchTerm.toLowerCase()) ||
+                            o.receiver?.toLowerCase().includes(searchTerm.toLowerCase()) ||
+                            o.city?.toLowerCase().includes(searchTerm.toLowerCase()) ||
+                            o.cargoType?.toLowerCase().includes(searchTerm.toLowerCase()) ||
+                            o.prevRequest?.toLowerCase().includes(searchTerm.toLowerCase())
+                        );
+                    }
+                    
+                    if (filterDate) {
+                        ordersArray = ordersArray.filter(([_, o]) => o.date === filterDate);
+                    }
+                    
+                    if (ordersArray.length === 0) {
+                        ordersDiv.innerHTML = '<div class="empty-state"><i class="fas fa-box-open"></i><br>Заказов не найдено</div>';
+                        return;
+                    }
+                    
+                    let ordersHtml = '';
+                    for (const [id, order] of ordersArray) {
+                        const clientOrg = users[order.userId]?.org || 'Неизвестный клиент';
+                        ordersHtml += `
+                            <div>
+                                <div class="tree-header">
+                                    <i class="fas fa-box"></i>
+                                    <strong>Заказ #${id.slice(-6)}</strong>
+                                    <span class="badge">${order.date} ${order.time || ''}</span>
+                                </div>
+                                <div class="tree-node">
+                                    <p><strong>Клиент:</strong> ${escapeHtml(clientOrg)}</p>
+                                    <p><strong>Телефон:</strong> ${escapeHtml(order.clientPhone)}</p>
+                                    <p><strong>Пред.заявка:</strong> ${escapeHtml(order.prevRequest || '—')}</p>
+                                    <p><strong>Отправитель:</strong> ${escapeHtml(order.shipper)}</p>
+                                    <p><strong>Получатель:</strong> ${escapeHtml(order.receiver)}</p>
+                                    <p><strong>Город:</strong> ${escapeHtml(order.city)}</p>
+                                    <p><strong>Кол-во мест:</strong> ${order.quantity}</p>
+                                    <p><strong>Характер груза:</strong> ${escapeHtml(order.cargoType)}</p>
+                                    <div style="margin-top: 12px;">
+                                        <button onclick="editOrder('${id}')" class="btn btn-secondary">
+                                            <i class="fas fa-edit"></i> Редактировать
+                                        </button>
+                                        <button onclick="deleteOrder('${id}')" class="btn btn-danger" style="margin-left: 10px;">
+                                            <i class="fas fa-trash"></i> Удалить
+                                        </button>
+                                    </div>
+                                </div>
+                                <hr>
+                            </div>
+                        `;
+                    }
+                    ordersDiv.innerHTML = ordersHtml;
+                }
+                
+                window.applyOrderFilters = () => {
+                    currentOrderSearch = document.getElementById('orderSearch').value;
+                    currentCalendarFilter = document.getElementById('calendarFilter').value;
+                    renderOrders(currentOrderSearch, currentCalendarFilter);
+                };
+                
+                window.resetOrderFilters = () => {
+                    document.getElementById('orderSearch').value = '';
+                    document.getElementById('calendarFilter').value = '';
+                    currentOrderSearch = '';
+                    currentCalendarFilter = '';
+                    renderOrders('', '');
+                };
+                
+                renderUsers();
+                renderOrders();
+                
+                document.getElementById('userSearch')?.addEventListener('input', (e) => {
+                    renderUsers(e.target.value);
+                });
+                
+                window.exportOrdersToExcel = () => {
+                    let csv = "ID,Дата,Время,Клиент,Телефон,Отправитель,Получатель,Город,Кол-во мест,Характер груза,Пред.заявка\n";
+                    for (const [id, order] of Object.entries(orders)) {
+                        const clientOrg = users[order.userId]?.org || 'Неизвестный клиент';
+                        csv += `"${id.slice(-6)}","${order.date}","${order.time || ''}","${clientOrg}","${order.clientPhone}","${order.shipper}","${order.receiver}","${order.city}","${order.quantity}","${order.cargoType}","${order.prevRequest || ''}"\n`;
+                    }
+                    const blob = new Blob(["\uFEFF" + csv], { type: 'text/csv;charset=utf-8;' });
+                    const link = document.createElement('a');
+                    const url = URL.createObjectURL(blob);
+                    link.href = url;
+                    link.setAttribute('download', `orders_export_${new Date().toISOString().split('T')[0]}.csv`);
+                    document.body.appendChild(link);
+                    link.click();
+                    document.body.removeChild(link);
+                    URL.revokeObjectURL(url);
+                    showToast('Экспорт выполнен успешно!');
+                };
+                
+                window.saveSettings = async () => {
+                    try {
+                        const newSettings = {
+                            companyName: document.getElementById('companyName').value,
+                            logoUrl: document.getElementById('logoUrl').value,
+                            about: document.getElementById('about').value,
+                            promotion: document.getElementById('promotion').value,
+                            workStart: document.getElementById('workStart').value,
+                            workEnd: document.getElementById('workEnd').value,
+                            unp: document.getElementById('unp').value,
+                            contacts: document.getElementById('contacts').value,
+                            email: document.getElementById('companyEmail').value
+                        };
+                        await set(ref(db, 'companySettings'), newSettings);
+                        showToast('Настройки сохранены!');
+                        renderAdminPanel();
+                    } catch (error) {
+                        showToast('Ошибка: ' + error.message, true);
+                    }
+                };
+                
+                window.editUser = async (uid) => {
+                    const userData = users[uid];
+                    const modal = document.createElement('div');
+                    modal.className = 'modal';
+                    modal.innerHTML = `
+                        <div class="modal-content">
+                            <h3><i class="fas fa-user-edit"></i> Редактирование пользователя</h3>
+                            <div class="form-group">
+                                <label>Организация</label>
+                                <input type="text" id="editOrg" value="${escapeHtml(userData.org || '')}" placeholder="Название организации">
+                            </div>
+                            <div class="form-group">
+                                <label>Email</label>
+                                <input type="email" id="editEmail" value="${escapeHtml(userData.email || '')}" placeholder="Email">
+                            </div>
+                            <div class="form-group">
+                                <label>Телефон</label>
+                                <input type="text" id="editPhone" value="${escapeHtml(userData.phone || '')}" placeholder="+375291234567">
+                            </div>
+                            <div class="form-group">
+                                <label>Адрес организации</label>
+                                <input type="text" id="editAddress" value="${escapeHtml(userData.address || '')}" placeholder="г. Минск, ул. Транспортная 5">
+                            </div>
+                            <div class="form-group">
+                                <label>УНП</label>
+                                <input type="text" id="editUnp" value="${escapeHtml(userData.unp || '')}" placeholder="123456789">
+                            </div>
+                            <div class="form-group">
+                                <label>Роль</label>
+                                <select id="editRole">
+                                    <option value="client" ${userData.role === 'client' ? 'selected' : ''}>Клиент</option>
+                                    <option value="admin" ${userData.role === 'admin' ? 'selected' : ''}>Администратор</option>
+                                </select>
+                            </div>
+                            <div style="display: flex; gap: 12px; margin-top: 24px;">
+                                <button onclick="saveUserEdit('${uid}')" class="btn btn-primary">
+                                    <i class="fas fa-save"></i> Сохранить
+                                </button>
+                                <button onclick="closeModal(this)" class="btn btn-secondary">
+                                    <i class="fas fa-times"></i> Отмена
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                    document.body.appendChild(modal);
+                    
+                    window.saveUserEdit = async (uid) => {
+                        const updatedData = {
+                            org: document.getElementById('editOrg').value.trim(),
+                            email: document.getElementById('editEmail').value.trim(),
+                            phone: document.getElementById('editPhone').value.trim(),
+                            address: document.getElementById('editAddress').value.trim(),
+                            unp: document.getElementById('editUnp').value.trim(),
+                            role: document.getElementById('editRole').value
+                        };
+                        
+                        if (!updatedData.org || !updatedData.email) {
+                            alert('⚠️ Организация и Email обязательны для заполнения!');
+                            return;
+                        }
+                        
+                        try {
+                            await update(ref(db, `users/${uid}`), updatedData);
+                            showToast('Данные пользователя обновлены');
+                            modal.remove();
+                            renderAdminPanel();
+                        } catch (error) {
+                            showToast('Ошибка: ' + error.message, true);
+                        }
+                    };
+                };
+                
+                window.makeAdmin = async (uid) => {
+                    if (confirm('Сделать этого пользователя администратором?')) {
+                        try {
+                            await update(ref(db, `users/${uid}`), { role: 'admin' });
+                            showToast('Пользователь теперь администратор');
+                            renderAdminPanel();
+                        } catch (error) {
+                            showToast('Ошибка: ' + error.message, true);
+                        }
+                    }
+                };
+                
+                window.removeAdmin = async (uid) => {
+                    if (confirm('Снять права администратора?')) {
+                        try {
+                            await update(ref(db, `users/${uid}`), { role: 'client' });
+                            showToast('Права администратора сняты');
+                            renderAdminPanel();
+                        } catch (error) {
+                            showToast('Ошибка: ' + error.message, true);
+                        }
+                    }
+                };
+                
+                window.deleteUserAccount = async (uid) => {
+                    if (confirm('Удалить пользователя и все его заказы? Это действие необратимо!')) {
+                        try {
+                            const ordersToDelete = Object.entries(orders).filter(([_, o]) => o.userId === uid);
+                            for (const [orderId] of ordersToDelete) {
+                                await remove(ref(db, `orders/${orderId}`));
+                            }
+                            await remove(ref(db, `users/${uid}`));
+                            showToast('Пользователь удален');
+                            renderAdminPanel();
+                        } catch (error) {
+                            showToast('Ошибка: ' + error.message, true);
+                        }
+                    }
+                };
+                
+                window.editOrder = async (orderId) => {
+                    const order = orders[orderId];
+                    const modal = document.createElement('div');
+                    modal.className = 'modal';
+                    modal.innerHTML = `
+                        <div class="modal-content">
+                            <h3>✏️ Редактирование заказа #${orderId.slice(-6)}</h3>
+                            <div class="form-group">
+                                <label>Телефон для связи</label>
+                                <input id="editPhone" value="${escapeHtml(order.clientPhone)}">
+                            </div>
+                            <div class="form-group">
+                                <label>Пред.заявка</label>
+                                <input id="editPrevRequest" value="${escapeHtml(order.prevRequest || '')}">
+                            </div>
+                            <div class="form-group">
+                                <label>Отправитель</label>
+                                <input id="editShipper" value="${escapeHtml(order.shipper)}">
+                            </div>
+                            <div class="form-group">
+                                <label>Получатель</label>
+                                <input id="editReceiver" value="${escapeHtml(order.receiver)}">
+                            </div>
+                            <div class="form-group">
+                                <label>Город</label>
+                                <input id="editCity" value="${escapeHtml(order.city)}">
+                            </div>
+                            <div class="form-group">
+                                <label>Количество мест</label>
+                                <input type="number" id="editQuantity" value="${order.quantity}">
+                            </div>
+                            <div class="form-group">
+                                <label>Характер груза</label>
+                                <input id="editCargoType" value="${escapeHtml(order.cargoType)}">
+                            </div>
+                            <div style="display: flex; gap: 12px; margin-top: 24px;">
+                                <button onclick="updateOrder()" class="btn btn-primary">💾 Сохранить</button>
+                                <button onclick="closeModal(this)" class="btn btn-secondary">❌ Отмена</button>
+                            </div>
+                        </div>
+                    `;
+                    document.body.appendChild(modal);
+                    
+                    window.updateOrder = async () => {
+                        const updatedData = {
+                            clientPhone: document.getElementById('editPhone').value.trim(),
+                            prevRequest: document.getElementById('editPrevRequest').value.trim(),
+                            shipper: document.getElementById('editShipper').value.trim(),
+                            receiver: document.getElementById('editReceiver').value.trim(),
+                            city: document.getElementById('editCity').value.trim(),
+                            quantity: parseInt(document.getElementById('editQuantity').value),
+                            cargoType: document.getElementById('editCargoType').value.trim()
+                        };
+                        await update(ref(db, `orders/${orderId}`), updatedData);
+                        showToast('Заказ обновлен');
+                        modal.remove();
+                        renderAdminPanel();
+                    };
+                };
+                
+                window.deleteOrder = async (orderId) => {
+                    if (confirm('Удалить заказ?')) {
+                        try {
+                            await remove(ref(db, `orders/${orderId}`));
+                            showToast('Заказ удален');
+                            renderAdminPanel();
+                        } catch (error) {
+                            showToast('Ошибка: ' + error.message, true);
+                        }
+                    }
+                };
+                
+                window.closeModal = (btn) => {
+                    btn.closest('.modal').remove();
+                };
+                
+            } catch (error) {
+                console.error("Ошибка:", error);
+                appDiv.innerHTML = `
+                    <div class="container">
+                        <div class="access-denied">
+                            <i class="fas fa-exclamation-triangle"></i>
+                            <h2>Ошибка загрузки</h2>
+                            <p>${error.message}</p>
+                            <button onclick="location.reload()" class="btn btn-primary" style="margin-top: 20px;">Обновить</button>
+                        </div>
+                    </div>
+                `;
+            }
+        }
+        
+        window.logoutAdmin = async () => {
+            await signOut(auth);
+            window.location.href = 'index.html';
+        };
+        
+        onAuthStateChanged(auth, async (user) => {
+            if (!user) {
+                const appDiv = document.getElementById('app');
+                appDiv.innerHTML = `
+                    <div class="container">
+                        <div class="access-denied">
+                            <i class="fas fa-lock"></i>
+                            <h2>Доступ запрещен</h2>
+                            <p>Требуется авторизация для доступа к панели администратора.</p>
+                            <button onclick="window.location.href='auth.html'" class="btn btn-primary">Войти</button>
+                            <button onclick="window.location.href='index.html'" class="btn btn-secondary">На главную</button>
+                        </div>
+                    </div>
+                `;
+                return;
+            }
+            
+            currentUser = user;
+            
+            try {
+                const userSnap = await get(ref(db, `users/${user.uid}`));
+                if (!userSnap.exists()) {
+                    await set(ref(db, `users/${user.uid}`), {
+                        email: user.email,
+                        role: 'admin',
+                        createdAt: Date.now()
+                    });
+                    currentUserData = { role: 'admin' };
+                    renderAdminPanel();
+                    return;
+                }
+                
+                currentUserData = userSnap.val();
+                
+                if (currentUserData.role !== 'admin') {
+                    const appDiv = document.getElementById('app');
+                    appDiv.innerHTML = `
+                        <div class="container">
+                            <div class="access-denied">
+                                <i class="fas fa-ban"></i>
+                                <h2>Доступ запрещен</h2>
+                                <p>У вас нет прав администратора для просмотра этой страницы.</p>
+                                <button onclick="window.location.href='index.html'" class="btn btn-primary">Вернуться на главную</button>
+                            </div>
+                        </div>
+                    `;
+                    return;
+                }
+                
+                renderAdminPanel();
+            } catch (error) {
+                console.error("Ошибка проверки прав:", error);
+                const appDiv = document.getElementById('app');
+                appDiv.innerHTML = `
+                    <div class="container">
+                        <div class="access-denied">
+                            <i class="fas fa-wifi"></i>
+                            <h2>Ошибка подключения</h2>
+                            <p>Не удалось подключиться к базе данных. Проверьте интернет-соединение.</p>
+                            <button onclick="location.reload()" class="btn btn-primary" style="margin-top: 20px;">Повторить</button>
+                        </div>
+                    </div>
+                `;
+            }
+        });
+    </script>
+</body>
+</html>
